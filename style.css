@@ -1,0 +1,32 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #10182a; color: #fff;
+  font-family: "Helvetica Neue", Inter, Roboto, Arial, sans-serif; outline: none; }
+#wall { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease; }
+#wall.ready { opacity: 1; }
+#shade { position: absolute; top: 0; left: 0; right: 0; height: 26%; background: linear-gradient(rgba(8,12,24,.42), rgba(8,12,24,0)); }
+#status { position: absolute; top: 5.6vh; left: 5vw; font-size: 2.9vh; font-weight: 500; letter-spacing: .01em; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+#date { margin-left: 1.1vw; opacity: .86; font-weight: 400; }
+#dock { position: absolute; bottom: 6.4vh; left: 50%; transform: translateX(-50%); display: flex; padding: 1.7vh .5vw;
+  border-radius: 3.9vh; box-shadow: 0 1.4vh 4.4vh rgba(6,10,24,.34); }
+#glass { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: inherit; overflow: hidden; background: rgba(214,220,236,.5); }
+#glass i { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: inherit; background: rgba(255,255,255,.34);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.34), inset 0 1px 0 rgba(255,255,255,.5); }
+.tile { position: relative; z-index: 1; width: 11vw; height: 11vh; margin: 0 .7vw; border-radius: 2.5vh; background: rgba(255,255,255,.74);
+  display: flex; align-items: center; justify-content: center; white-space: nowrap; color: #14161c;
+  transition: transform .2s cubic-bezier(.2,.8,.25,1); will-change: transform; }
+.tile::after { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: inherit; opacity: 0;
+  background: #fff; z-index: -1; box-shadow: 0 2vh 3.6vh rgba(6,10,24,.46); transition: opacity .2s ease; }
+.tile.on { transform: translateY(-1.9vh) scale(1.13); z-index: 2; }
+.tile.on::after { opacity: 1; }
+.tile.press { transform: translateY(-1.2vh) scale(1.05); }
+.mark { font-size: 2.9vh; font-weight: 700; letter-spacing: -.02em; }
+.netflix .mark { color: #d80d17; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; font-size: 2.6vh; }
+.youtube .mark { color: #15171c; }
+.hulu .mark { color: #0f9d58; font-size: 3.6vh; text-transform: lowercase; }
+.disney .mark { color: #12307c; font-weight: 600; }
+.max .mark { color: #1b1464; font-size: 2.6vh; }
+.paramount .mark { color: #0a5be0; font-size: 2.4vh; }
+.prime .mark { color: #0f6fb8; font-size: 2.5vh; }
+#note { position: absolute; bottom: 27vh; left: 50%; transform: translateX(-50%); padding: 1.5vh 2vw; border-radius: 3vh; font-size: 2.7vh;
+  background: rgba(14,18,32,.74); opacity: 0; transition: opacity .25s ease; white-space: nowrap; }
+#note.on { opacity: 1; }
